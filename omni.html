@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>OMNI | Serena Sun</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/css/serenasun-site.webflow.shared.99e673df0.css" rel="stylesheet" type="text/css"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb10_favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
+<style>
+html { scroll-behavior: smooth; }
+
+/* Link hover underlines */
+.link:hover .link-border.color-white { background-color: rgba(255,255,255,1) !important; transform: none !important; }
+.link:hover .link-border.color-green { background-color: var(--green) !important; transform: none !important; }
+
+/* Logo hover swap */
+.brand { position: relative; display: block; }
+.brand:hover .brand-icon       { opacity: 0; }
+.brand:hover .brand-icon-hover { opacity: 1; }
+
+/* Hide socials/contact from desktop nav bar */
+.nav-social-wrap { display: none !important; }
+.nav-contacts    { display: none !important; }
+
+/* Mobile nav */
+@media (max-width: 991px) {
+  .nav-menu    { display: none; }
+  .menu-button { display: flex !important; }
+  .nav-menu.open {
+    display: flex; flex-direction: column; position: fixed; inset: 0;
+    background: var(--black); z-index: 200; padding: 5rem 2.5rem;
+    justify-content: center; gap: 2.5rem;
+  }
+  .nav-menu.open .nav-menu-links  { flex-direction: column; gap: 2rem; }
+  .nav-menu.open .nav-social-wrap { display: flex !important; }
+  .nav-menu.open .nav-contacts    { display: block !important; }
+  .nav-menu-numbers { display: none; }
+  .burger-line { background-color: var(--white); width: 28px; height: 2px; display: block; margin: 5px 0; transition: .3s; }
+  .burger-lines-wrapper { cursor: pointer; padding: .5rem; }
+  .menu-button.open .burger-line-top    { transform: rotate(45deg) translate(5px,5px); }
+  .menu-button.open .burger-line-middle { opacity: 0; }
+  .menu-button.open .burger-line-bottom { transform: rotate(-45deg) translate(5px,-5px); }
+}
+@media (min-width: 992px) {
+  .menu-button { display: none !important; }
+}
+
+/* Ensure cover image fills full width on all screen sizes */
+.project-hero-copy-copy .image-2 {
+  width: 100%;
+  display: block;
+  height: auto;
+  max-width: none;
+}
+
+/* Align button with the left-side text in the cover image */
+.div-block-2 {
+  margin-left: 8% !important;
+}
+
+@media (max-width: 767px) {
+  .div-block-2 { margin-left: 5% !important; }
+}
+@media (max-width: 479px) {
+  .div-block-2 { margin-left: 4% !important; }
+}
+</style>
+</head>
+<body class="body-2">
+
+<div class="body-noise"></div>
+
+<header id="Header" class="header">
+  <div class="navbar w-nav">
+    <div class="hero-image nav-container">
+      <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="navMenu">
+        <div class="nav-menu-numbers">
+          <p class="display-large nav-numbers">&nbsp;(UXUI/ Product)&nbsp;</p>
+        </div>
+        <div class="nav-menu-links">
+          <a href="index.html" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Recent Projects</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Services" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">What I do</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Experience" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Experience</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6983d65be827880f14887dbc_2026Serena_Resume_pd.pdf" target="_blank" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Resume</div><div class="link-border color-white"></div></div>
+          </a>
+        </div>
+        <div class="nav-social-wrap">
+          <ul role="list" class="socials nav-socials">
+            <li class="social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Linkedin</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Behance</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Instagram</div><div class="link-border color-green"></div></div></a></li>
+          </ul>
+        </div>
+        <div class="nav-contacts">
+          <a href="mailto:serenasunxy@gmail.com" class="link contact-link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+          </a>
+        </div>
+      </nav>
+      <div class="menu-button w-nav-button" id="menuBtn" onclick="toggleMenu()" style="display:none;">
+        <div class="burger-lines-wrapper">
+          <div class="burger-lines">
+            <div class="burger-line burger-line-top"></div>
+            <div class="burger-line burger-line-middle"></div>
+            <div class="burger-line burger-line-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="project-hero-copy-copy">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69786abb38e2a6ed2b10381f_cover.jpg" loading="eager" alt="" class="image-2"/>
+    <div class="div-block-2">
+      <a href="https://www.figma.com/proto/HHR8wQGMM9k5wSPrRdBRc7/omni-ai-deck-link?page-id=0%3A1&node-id=1-328&viewport=508%2C-294%2C0.64&t=DwLV4gKfUyaaNWxL-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=1%3A328" target="_blank" class="button-2-copy w-button">Click to view presentation deck </a>
+    </div>
+  </section>
+
+  <aside class="scroll-up pointer-events-none">
+    <div class="hero-image scroll-up-container">
+      <a aria-label="scroll to header" role="button" href="#Header" class="scroll-up-button pointer-events-auto w-inline-block">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb01_Arrow%20Top.svg" loading="lazy" width="24" height="24" alt="" class="image"/>
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer section">
+  <div class="hero-image">
+    <div class="hero-image-wrapper wrapper-footer wrapper-black">
+      <h2 class="footer-title">Got a project? Let's talk!</h2>
+      <nav class="footer-nav">
+        <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+        </a>
+        <ul role="list" class="socials footer-socials w-list-unstyled">
+          <li class="social-item footer-social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Linkedin</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Behance</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Instagram</div><div class="link-border color-white"></div></div></a></li>
+        </ul>
+        <a href="mailto:serenasunxy@gmail.com" class="footer-accent-link link w-inline-block">
+          <div class="link-wrap"><div class="link-text display">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  var menu = document.getElementById('navMenu');
+  var btn  = document.getElementById('menuBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+document.querySelectorAll('#navMenu a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+  });
+});
+</script>
+</body>
+</html>

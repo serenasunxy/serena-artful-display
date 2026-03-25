@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Serena Sun's Portfolio Site</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/css/serenasun-site.webflow.shared.99e673df0.css" rel="stylesheet" type="text/css"/>
+<style>
+html { scroll-behavior: smooth; }
+
+/* ── Link hover underline animation ── */
+.link:hover .link-border.color-white  { background-color: rgba(255,255,255,1) !important; transform: none !important; }
+.link:hover .link-border.color-green  { background-color: var(--green) !important; transform: none !important; }
+.link:hover .link-border.link-border-visible { background-color: var(--black) !important; }
+/* Logo swap on hover */
+.brand { position: relative; display: block; }
+.brand:hover .brand-icon       { opacity: 0; }
+.brand:hover .brand-icon-hover { opacity: 1; }
+
+/* ── Nav: desktop hides socials/contact from top bar ── */
+.nav-social-wrap  { display: none !important; }
+.nav-contacts     { display: none !important; }
+
+/* ── Nav: mobile ── */
+@media (max-width: 991px) {
+  .nav-menu    { display: none; }
+  .menu-button { display: flex !important; }
+  .nav-menu.open {
+    display: flex; flex-direction: column; position: fixed; inset: 0;
+    background: var(--black); z-index: 200; padding: 5rem 2.5rem;
+    justify-content: center; gap: 2.5rem;
+  }
+  .nav-menu.open .nav-menu-links   { flex-direction: column; gap: 2rem; }
+  .nav-menu.open .nav-social-wrap  { display: flex !important; }
+  .nav-menu.open .nav-contacts     { display: block !important; }
+  .nav-menu-numbers { display: none; }
+  .burger-line { background-color: var(--white); width: 28px; height: 2px; display: block; margin: 5px 0; transition: .3s; }
+  .burger-lines-wrapper { cursor: pointer; padding: .5rem; }
+  .menu-button.open .burger-line-top    { transform: rotate(45deg) translate(5px,5px); }
+  .menu-button.open .burger-line-middle { opacity: 0; }
+  .menu-button.open .burger-line-bottom { transform: rotate(-45deg) translate(5px,-5px); }
+}
+@media (min-width: 992px) {
+  .menu-button { display: none !important; }
+}
+
+/* ── Section headings colour fix ── */
+.hero-image-wrapper.wrapper-black .section-heading { color: #ffffff; }
+#Services .info-item h3,
+#Services h3 { color: #ffffff !important; }
+
+/* ── Dynamic lines ── */
+.dynamic-line { transform: scaleX(1) !important; }
+.dynamic-line.color-gray-dark  { background-color: var(--gray-dark); }
+.dynamic-line.color-gray-light { background-color: var(--gray-light); }
+
+/* ── Experience info-item layout ── */
+#Experience .info-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: auto;
+  gap: 1.25rem;
+  position: relative;
+}
+#Experience .info-heading-wrapper { grid-column: 1; }
+#Experience .info-content         { grid-column: 2; display: grid; grid-template-columns: 1fr auto; gap: 1.25rem; }
+#Experience .info-description     { grid-column: 1; }
+#Experience .info-years.text-extra-large { grid-column: 2; }
+@media (max-width: 767px) {
+  #Experience .info-item          { grid-template-columns: 1fr; }
+  #Experience .info-heading-wrapper,
+  #Experience .info-content       { grid-column: 1; }
+  #Experience .info-content       { grid-template-columns: 1fr; }
+  #Experience .info-years.text-extra-large.tablet-hidden { display: none !important; }
+}
+
+/* ── Services info-item layout (single-column list) ── */
+#Services .info-item {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1.25rem;
+  position: relative;
+}
+@media (max-width: 767px) {
+  #Services .info-item { grid-template-columns: 1fr; }
+}
+
+/* ── Scroll-up button visible ── */
+.scroll-up { display: block !important; pointer-events: none; }
+.scroll-up-button { pointer-events: auto; }
+
+/* ── Noise overlay ── */
+.body-noise { display: block !important; }
+
+/* ── List resets ── */
+.social-item, .footer-social-item { list-style: none; }
+
+/* ── Project cards: cursor pointer ── */
+.project-card-4, .project-card-2, .project-card-1, .project-card-3 { cursor: pointer; }
+
+/* ── Colored text highlights ── */
+.bold-text-2, .bold-text-4, .bold-text-11 { color: var(--green); }
+.bold-text-3, .bold-text-5               { color: #bd31ff; }
+.bold-text-12                            { color: #4f90ff; }
+.text-span-2                             { color: var(--green); }
+
+/* ── Highlighted text: purple underline by default, neon green on card hover ── */
+strong[class*="bold-text"] {
+  text-decoration: underline;
+  text-decoration-color: #bd31ff;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color .3s;
+}
+.project-card-4:hover strong[class*="bold-text"],
+.project-card-2:hover strong[class*="bold-text"],
+.project-card-1:hover strong[class*="bold-text"],
+.project-card-3:hover strong[class*="bold-text"] {
+  text-decoration-color: #9eff00;
+}
+
+/* ── Scroll-up button hover ── */
+.scroll-up-button { transition: transform .3s; }
+.scroll-up-button:hover { transform: scale(1.1); }
+
+/* ── Mobile typography scale ── */
+@media (max-width: 479px) {
+  h1, .text-green    { font-size: 20vw; }
+  h2                 { font-size: 12vw; }
+  .project-heading   { font-size: 12vw; }
+  .display-large.nav-numbers { font-size: 8vw; }
+}
+
+</style>
+</head>
+<body class="body">
+
+<header id="Header" class="header">
+  <div role="banner" class="navbar w-nav">
+    <div class="hero-image nav-container">
+      <a href="#" aria-current="page" class="brand w-nav-brand w--current" style="position:relative;">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="navMenu">
+        <div class="nav-menu-numbers">
+          <p class="display-large nav-numbers">&nbsp;(UXUI/ Product)&nbsp;</p>
+        </div>
+        <div class="nav-menu-links">
+          <a href="#Projects" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Recent Projects</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="#Services" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">What I do</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="#Experience" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Experience</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6983d65be827880f14887dbc_2026Serena_Resume_pd.pdf" target="_blank" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Resume</div><div class="link-border color-white"></div></div>
+          </a>
+        </div>
+        <div class="nav-social-wrap">
+          <ul role="list" class="socials nav-socials">
+            <li class="social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Linkedin</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Behance</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Instagram</div><div class="link-border color-green"></div></div></a></li>
+          </ul>
+        </div>
+        <div class="nav-contacts">
+          <a href="mailto:serenasunxy@gmail.com" class="link contact-link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+          </a>
+        </div>
+      </nav>
+      <div class="menu-button w-nav-button" id="menuBtn" onclick="toggleMenu()" style="display:none;">
+        <div class="burger-lines-wrapper">
+          <div class="burger-lines">
+            <div class="burger-line burger-line-top"></div>
+            <div class="burger-line burger-line-middle"></div>
+            <div class="burger-line burger-line-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- Hero -->
+  <section class="hero-copy">
+    <div class="hero-image-copy hero-container-copy">
+      <div class="prohect-description-wrapper">
+        <h1 class="text-green">Serena <br/><span class="text-span">Sun</span></h1>
+        <div class="hero-picture-wrapper">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66051ea74a49dfc45eab5729_Image%20from%20iOS%20(10).jpg" loading="lazy" width="330" height="330" alt="Serena Sun" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66051ea74a49dfc45eab5729_Image%20from%20iOS%20(10)-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66051ea74a49dfc45eab5729_Image%20from%20iOS%20(10).jpg 689w" sizes="(max-width: 479px) 100vw, 330px" class="hero-picture"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae7_b080906cfb424a0618cb562917d427f4_w200.gif" loading="lazy" width="330" height="330" alt="" class="hero-picture-noise"/>
+          <div class="hero-picture-shade"></div>
+        </div>
+      </div>
+      <div class="serena-sun">
+        <h2 class="text-extra-large">I'm Serena Sun, an Product /UXUI designer with years of experience in designing AI products from 0 - 1.</h2>
+        <p class="hero-description text">led the development of a robust design system and conducted competitive audits, focused on creating products that drive business results. Skilled in crafting solutions for both B2B and B2C markets, I excel in quick prototyping, wireframing with Figma to deliver customer-centric designs.</p>
+        <a href="#Services" class="hero-link link text w-inline-block">
+          <div class="link-wrap"><div class="link-text">Scroll down</div><div class="link-border link-border-visible color-black"></div></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects sticky scroll -->
+  <section id="Projects" class="scroll section-sticky">
+
+    <a href="omni.html" class="project-card-4 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">OMNI AI</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">Democratizing Data Insights at <strong class="bold-text-12">Walmart scale</strong>.</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69792c7bdba300276c36d62d_main%20hero.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69792c7bdba300276c36d62d_main%20hero-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69792c7bdba300276c36d62d_main%20hero-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69792c7bdba300276c36d62d_main%20hero-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/69792c7bdba300276c36d62d_main%20hero.jpg 2880w" alt="" class="image-10"/>
+      </div>
+    </a>
+
+    <a href="walmart.html" class="project-card-4 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">Walmart</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">An <strong class="bold-text-2">AI-driven SaaS platform</strong> that simplifies data complexity and empowers <strong class="bold-text-12">Walmart's</strong> internal teams to make confident, insight-led business decisions at scale.</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/68f85339a5eeb2603684242b_main%20hero.jpg" loading="lazy" sizes="(max-width: 4320px) 100vw, 4320px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/68f85339a5eeb2603684242b_main%20hero-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/68f85339a5eeb2603684242b_main%20hero-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/68f85339a5eeb2603684242b_main%20hero-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/68f85339a5eeb2603684242b_main%20hero.jpg 4320w" alt="" class="image-10"/>
+      </div>
+    </a>
+
+    <a href="magicdoor.html" class="project-card-4 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">MagicDoor</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">The MagicDoor case study showcases a groundbreaking approach to property management, where <strong class="bold-text-2">AI-driven automation</strong> and <strong class="bold-text-3">SaaS</strong> integration streamline operations, enhance efficiency, and simplify tasks.</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db692bd1020a8f3a40de4f_mAGICDOOR.jpg" loading="lazy" alt="" class="image-10"/>
+      </div>
+    </a>
+
+    <a href="car-hmi.html" class="project-card-2 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">'Ghost' in the Car</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">The journey of seamlessly integrating <strong class="bold-text-4">HMI</strong> and UX design to enhance the driving experience for a novice driver in a Level 4 <strong class="bold-text-5">autonomous vehicle</strong>.</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65aa37accf8694a6baa4e366_Casper.jpg" loading="lazy" alt="" class="image-10"/>
+      </div>
+    </a>
+
+    <a href="mbc.html" class="project-card-1 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">Mystery Box Challenge</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">Unlocking Creativity: A UX Case Study of the Mystery Box Challenge at the Children's Creativity Museum.</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65aa4fb96332aa17d9c9619c_mbc.jpg" loading="lazy" alt="" class="image-10"/>
+      </div>
+    </a>
+
+    <a href="zillow-redesign.html" class="project-card-3 w-inline-block" style="text-decoration:none;display:block;">
+      <div class="project-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon-copy"/>
+        <h2 class="project-heading">Zillow Web Redesign</h2>
+        <div class="w-layout-blockcontainer container-7 w-container">
+          <p class="paragraph">'How might we improve the house searching experience for people who want to land on their first house?'</p>
+        </div>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65d87bb29221921f72e53bfd_zillow.jpg" loading="lazy" alt="" class="image-10"/>
+      </div>
+    </a>
+
+  </section>
+
+  <!-- What I Do -->
+  <section id="Services" class="section section-sticky">
+    <div class="hero-image">
+      <div class="hero-image-wrapper wrapper-black">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon"/>
+        <h2 class="section-heading">What i do</h2>
+        <ul role="list" class="info-list w-list-unstyled" style="padding-left:0;">
+          <li class="info-item">
+            <div class="dynamic-line color-gray-dark"></div>
+            <h3>User-Centric Design</h3>
+            <p class="text text-color-gray">I employ empathy and user research to guide every design decision, ensuring that products are intuitive, accessible, and solve real user problems.</p>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-dark"></div>
+            <h3>Prototyping and Wireframing</h3>
+            <p class="text text-color-gray">I create detailed wireframes and interactive prototypes to visualize and test design concepts, facilitating early feedback and iterative improvements.</p>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-dark"></div>
+            <h3>Responsive Design</h3>
+            <p class="text text-color-gray">I design flexible user interfaces that adapt to different devices, screen sizes, and orientations, providing a seamless experience across all platforms.</p>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-dark"></div>
+            <h3>Design System</h3>
+            <p class="text text-color-gray">I develop and maintain design systems, ensuring consistency in visual language, UI components, and overall user experience across all product touchpoints.</p>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-dark"></div>
+            <h3>Co-Creation Workshop</h3>
+            <p class="text text-color-gray">I facilitate co-creation workshops, bringing together diverse stakeholders to collaboratively develop innovative solutions. These workshops are designed to harness collective creativity and insights, ensuring that our products and services are user-centered and meet the real needs of our audience.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="Experience" class="section section-sticky">
+    <div class="hero-image">
+      <div class="hero-image-wrapper">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae9_Logo-black.svg" loading="lazy" width="71" height="71" alt="" class="wrapper-icon"/>
+        <h2 class="section-heading">Experience</h2>
+        <ul role="list" class="info-list w-list-unstyled">
+          <li class="info-item">
+            <div class="dynamic-line color-gray-light"></div>
+            <div class="info-heading-wrapper">
+              <h3>Walmart</h3>
+              <div class="info-years text-color-gray"><p>2024 - 2025</p></div>
+            </div>
+            <div class="info-content">
+              <div class="info-description">
+                <h4>UX Designer</h4>
+                <p class="text text-color-gray">•Designed the <strong>Customer Data Hub from 0 to 1</strong>—an internal SaaS platform for data search, visualization, dashboard access, and collaboration across Walmart's business teams.<br/>•Successfully launched <strong>ObservR</strong> and <strong>AnalyzR</strong> apps within 6 months, enabling 10+ business domains to access and act on <strong>AI-powered analytics insights</strong>.<br/>•Delivered a unified dashboard discovery experience with smart search, tagging, and visual grouping—<strong>boosting findability by 30%.</strong> Translated complex, multi-role workflows into intuitive, scalable UX flows through <strong>close collaboration</strong> with engineers, PMs, and data stewards.<br/>•Partnered with Research and Data Science to turn insights into design hypotheses; built modular, accessible Figma <strong>design components</strong> to support system-wide consistency.</p>
+              </div>
+              <div class="info-years text-extra-large tablet-hidden"><p>2024 / now</p></div>
+            </div>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-light"></div>
+            <div class="info-heading-wrapper">
+              <h3>MagicDoor</h3>
+              <div class="info-years text-color-gray"><p>2023 - 2024</p></div>
+            </div>
+            <div class="info-content">
+              <div class="info-description">
+                <h4>UX Design lead</h4>
+                <p class="text text-color-gray">•Spearheaded the design of 650+ dynamic UX screens across web, mobile, and bespoke apps for managers and tenants, steering 6 pitch rounds to secure $350K in Angel investment.<br/>•Strategically aligned design initiatives with business goals to drive success for a leading Property Management SaaS platform.<br/>•Championed AI-driven innovation, navigating complex issues to deliver revolutionary features and functionalities.</p>
+              </div>
+              <div class="info-years text-extra-large tablet-hidden"><p>2023 / 2024</p></div>
+            </div>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-light"></div>
+            <div class="info-heading-wrapper">
+              <h3>Children Creative Museum</h3>
+              <div class="info-years text-color-gray"><p>2023</p></div>
+            </div>
+            <div class="info-content">
+              <div class="info-description">
+                <h4>UX Designer</h4>
+                <p class="text text-color-gray">•Conduct user research and user-testing to inform UX/UI design decisions and to improve the overall visitor experience; collaborate with cross-functional teams, to ensure successful implementation of design solutions.<br/>•Lead the design of flagship program—Mystery Box Challenge (sponsored by LEGO), which will be scaled to implement in five other creativity museums across North America.</p>
+              </div>
+              <div class="info-years text-extra-large tablet-hidden"><p>2022</p></div>
+            </div>
+          </li>
+          <li class="info-item">
+            <div class="dynamic-line color-gray-light"></div>
+            <div class="info-heading-wrapper">
+              <h3>Asian Climbing<br/>Tribe</h3>
+              <div class="info-years text-color-gray"><p>2022</p></div>
+            </div>
+            <div class="info-content">
+              <div class="info-description">
+                <h4>UX Designer</h4>
+                <p class="text text-color-gray">•Conducting analysis on their MVP product to propose usability improvements and alignment with brand guidelines.<br/>•Closely collaborating with the organization (ACT) that operating in New York with a reach of 2000+ members to uncover product strategies for online experience.<br/>•Delivering full responsive website UX design and mobile product.</p>
+              </div>
+              <div class="info-years text-extra-large tablet-hidden"><p>2021</p></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll up -->
+  <aside class="scroll-up">
+    <div class="hero-image scroll-up-container">
+      <a aria-label="scroll to top" href="#Header" class="scroll-up-button pointer-events-auto w-inline-block">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb01_Arrow%20Top.svg" loading="lazy" width="24" height="24" alt=""/>
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer section">
+  <div class="hero-image">
+    <div class="hero-image-wrapper wrapper-footer wrapper-black">
+      <h2 class="footer-title">Got a project? Let's talk!</h2>
+      <nav class="footer-nav">
+        <a href="#" aria-current="page" class="brand w-nav-brand w--current" style="position:relative;">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+        </a>
+        <ul role="list" class="socials footer-socials w-list-unstyled">
+          <li class="social-item footer-social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Linkedin</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Behance</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Instagram</div><div class="link-border color-white"></div></div></a></li>
+        </ul>
+        <a href="mailto:serenasunxy@gmail.com" class="footer-accent-link link w-inline-block">
+          <div class="link-wrap"><div class="link-text display">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Noise -->
+<div class="body-noise"></div>
+
+<script>
+// ── Force white on Services h3 (CDN override) ──
+document.querySelectorAll('#Services .info-item h3').forEach(function(el) {
+  el.style.setProperty('color', '#ffffff', 'important');
+});
+
+// ── Mobile nav ──
+function toggleMenu() {
+  var menu = document.getElementById('navMenu');
+  var btn  = document.getElementById('menuBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+document.querySelectorAll('#navMenu a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+  });
+});
+
+// ── Scroll-reveal: experience & services items ──
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.info-item h3, .info-item h4, .info-item p.text, .info-item .info-description').forEach(function(el) {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(20px)';
+  el.style.transition = 'opacity .55s ease, transform .55s ease';
+  revealObs.observe(el);
+});
+
+// ── Dynamic line draw animation ──
+var lineObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.transform = 'scaleX(1)';
+      lineObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.dynamic-line').forEach(function(l) {
+  l.style.transform  = 'scaleX(0)';
+  l.style.transition = 'transform .6s ease';
+  lineObs.observe(l);
+});
+
+// ── Hero picture entrance ──
+(function() {
+  var pic = document.querySelector('.hero-picture-wrapper');
+  if (!pic) return;
+  pic.style.opacity = '0';
+  pic.style.transform = 'scale(0.95)';
+  pic.style.transition = 'opacity .9s ease .2s, transform .9s ease .2s';
+  requestAnimationFrame(function() {
+    pic.style.opacity = '1';
+    pic.style.transform = 'scale(1)';
+  });
+})();
+</script>
+</body>
+</html>

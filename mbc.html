@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Mystery Box Challenge | Serena Sun</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/css/serenasun-site.webflow.shared.99e673df0.css" rel="stylesheet" type="text/css"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb10_favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<style>
+html { scroll-behavior: smooth; }
+
+.link:hover .link-border.color-white  { background-color: rgba(255,255,255,1) !important; transform: none !important; }
+.link:hover .link-border.color-green  { background-color: var(--green) !important; transform: none !important; }
+.link:hover .link-border.link-border-visible { background-color: var(--black) !important; }
+
+.brand { position: relative; display: block; }
+.brand:hover .brand-icon       { opacity: 0; }
+.brand:hover .brand-icon-hover { opacity: 1; }
+
+.nav-social-wrap  { display: none !important; }
+.nav-contacts     { display: none !important; }
+
+@media (max-width: 991px) {
+  .nav-menu    { display: none; }
+  .menu-button { display: flex !important; }
+  .nav-menu.open {
+    display: flex; flex-direction: column; position: fixed; inset: 0;
+    background: var(--black); z-index: 200; padding: 5rem 2.5rem;
+    justify-content: center; gap: 2.5rem;
+  }
+  .nav-menu.open .nav-menu-links   { flex-direction: column; gap: 2rem; }
+  .nav-menu.open .nav-social-wrap  { display: flex !important; }
+  .nav-menu.open .nav-contacts     { display: block !important; }
+  .nav-menu-numbers { display: none; }
+  .burger-line { background-color: var(--white); width: 28px; height: 2px; display: block; margin: 5px 0; transition: .3s; }
+  .burger-lines-wrapper { cursor: pointer; padding: .5rem; }
+  .menu-button.open .burger-line-top    { transform: rotate(45deg) translate(5px,5px); }
+  .menu-button.open .burger-line-middle { opacity: 0; }
+  .menu-button.open .burger-line-bottom { transform: rotate(-45deg) translate(5px,-5px); }
+}
+@media (min-width: 992px) {
+  .menu-button { display: none !important; }
+}
+
+/* Full-width images */
+.project-hero img,
+.container-5 img,
+.container-w-video img,
+.what-makes-a-g-prompt img,
+.section-3 img,
+.container-14 img { width: 100%; display: block; height: auto; }
+
+/* Video containers */
+.mbs-video {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.mbs-video video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  position: relative;
+}
+
+/* project description spacing */
+.project-description.hero-container-copy {
+  max-width: 120rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Slider */
+.slider-mbc-wrap { position: relative; overflow: hidden; }
+.slider-mbc-mask { display: flex; transition: transform .5s ease; }
+.slider-mbc-mask .w-slide { min-width: 100%; flex-shrink: 0; }
+.slider-mbc-mask .w-slide img { width: 100%; display: block; height: auto; }
+.slider-mbc-arrows { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; }
+.slider-mbc-arrows button { background: none; border: 1px solid rgba(255,255,255,0.3); color: var(--white); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.slider-mbc-dots { display: flex; justify-content: center; gap: 8px; padding-bottom: 1rem; }
+.slider-mbc-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: background .3s; }
+.slider-mbc-dots span.active { background: var(--white); }
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  /* Meta grid stack */
+  .section-2 .container-4 {
+    flex-direction: column !important;
+    gap: 1.5rem;
+    padding: 2.5rem 1.2rem !important;
+  }
+  .hats-worn-wrapper { width: 100% !important; }
+  .hats-worn { font-size: 0.95rem !important; }
+  .hatsdescription { font-size: 0.85rem !important; }
+
+  /* Title */
+  .prohect-description-wrapper h1 { font-size: 1.6rem !important; line-height: 1.3; }
+
+  /* Container-5 images already full-width */
+  .container-5 { padding: 0 !important; }
+
+  /* Container-w-video stacked */
+  .container-w-video { padding: 0 !important; }
+
+  /* Section padding */
+  .section-2 { padding: 0 !important; }
+  .section-3 { padding: 0 !important; }
+
+  /* Slider arrows smaller */
+  .slider-mbc-arrows button { width: 34px; height: 34px; font-size: 1rem; }
+}
+
+@media (max-width: 479px) {
+  .prohect-description-wrapper h1 { font-size: 1.3rem !important; }
+}
+</style>
+</head>
+<body class="body-2">
+
+<div class="body-noise"></div>
+
+<header id="Header" class="header">
+  <div class="navbar w-nav">
+    <div class="hero-image nav-container">
+      <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="navMenu">
+        <div class="nav-menu-numbers">
+          <p class="display-large nav-numbers">&nbsp;(UXUI/ Product)&nbsp;</p>
+        </div>
+        <div class="nav-menu-links">
+          <a href="index.html" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Recent Projects</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Services" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">What I do</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Experience" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Experience</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6983d65be827880f14887dbc_2026Serena_Resume_pd.pdf" target="_blank" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Resume</div><div class="link-border color-white"></div></div>
+          </a>
+        </div>
+        <div class="nav-social-wrap">
+          <ul role="list" class="socials nav-socials">
+            <li class="social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Linkedin</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Behance</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Instagram</div><div class="link-border color-green"></div></div></a></li>
+          </ul>
+        </div>
+        <div class="nav-contacts">
+          <a href="mailto:serenasunxy@gmail.com" class="link contact-link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+          </a>
+        </div>
+      </nav>
+      <div class="menu-button w-nav-button" id="menuBtn" onclick="toggleMenu()" style="display:none;">
+        <div class="burger-lines-wrapper">
+          <div class="burger-lines">
+            <div class="burger-line burger-line-top"></div>
+            <div class="burger-line burger-line-middle"></div>
+            <div class="burger-line burger-line-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="project-hero">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db84f57b45fb941de55f08_MBC%20HERO.jpg 2880w" alt="" class="image-2"/>
+  </section>
+
+  <div class="project-description hero-container-copy">
+    <div class="prohect-description-wrapper">
+      <h1 class="text-green">Redefining A Scalable Mystery Box Challenge</h1>
+    </div>
+  </div>
+
+  <section class="section-2">
+    <div class="w-layout-blockcontainer container-4 w-container">
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Role</h2>
+        <p class="hatsdescription text">Product Design • User Research • Prototyping • Usability Testing</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Team</h2>
+        <p class="hatsdescription text">Serena Sun/Jiao Shi/<br/>Yuha Kim/Kshitija Dhumal</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Client</h2>
+        <p class="hatsdescription text">Partnered with <a href="https://creativity.org/" target="_blank">Children's Creative Museum</a>, San Francisco</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Timeline</h2>
+        <p class="hatsdescription text">7 Months</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+    </div>
+
+    <!-- Context & Problem images -->
+    <div class="w-layout-blockcontainer container-5 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430cc17abd2b50c839e58_The%20Context.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656430db5b72fd519bd50ff0_What%20is%20Mystery%20Box%20Challenge_.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65641f35bd5ebaf67637a1a5_hmw.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums.jpg" loading="lazy" sizes="(max-width: 2160px) 100vw, 2160px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656421a84e8bc25b761c058e_Physical%20Solution%20-%20Experience%20the%20Challenge%20in%20museums.jpg 2160w" alt="" class="image-7"/>
+    </div>
+  </section>
+
+  <!-- Digital Solution at Home -->
+  <div class="w-layout-blockcontainer container-w-video w-container">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564228142a0715143b0fe6f_Digital%20Solution%20-%20Experience%20the%20Challenge%20at%20Home.jpg 2880w" alt="" class="image-3"/>
+    <div class="mbs-video w-background-video w-background-video-atom">
+      <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f6a2134c5c08c00b46f0_1125%20new-poster-00001.jpg')">
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f6a2134c5c08c00b46f0_1125%20new-transcode.mp4" type="video/mp4"/>
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f6a2134c5c08c00b46f0_1125%20new-transcode.webm" type="video/webm"/>
+      </video>
+    </div>
+  </div>
+
+  <!-- Personalizing Prompts -->
+  <div class="w-layout-blockcontainer container-w-video w-container">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422979f12984b6d074e01_Personalizing%20prompts.jpg 2880w" alt="" class="image-3"/>
+    <div class="mbs-video w-background-video w-background-video-atom">
+      <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f0ec1f695122e0f854e3_2Personalizing%20prompts%20for%20enhanced%20engagements-poster-00001.jpg')">
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f0ec1f695122e0f854e3_2Personalizing%20prompts%20for%20enhanced%20engagements-transcode.mp4" type="video/mp4"/>
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f0ec1f695122e0f854e3_2Personalizing%20prompts%20for%20enhanced%20engagements-transcode.webm" type="video/webm"/>
+      </video>
+    </div>
+  </div>
+
+  <!-- Share on Social Media -->
+  <div class="w-layout-blockcontainer container-w-video w-container">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656422a40d42980cae68b152_Share%20on%20social%20media.jpg 2880w" alt="" class="image-3"/>
+    <div class="mbs-video w-background-video w-background-video-atom">
+      <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f15180f3c207d74f1c24_3Share%20on%20social%20media-poster-00001.jpg')">
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f15180f3c207d74f1c24_3Share%20on%20social%20media-transcode.mp4" type="video/mp4"/>
+        <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6562f15180f3c207d74f1c24_3Share%20on%20social%20media-transcode.webm" type="video/webm"/>
+      </video>
+    </div>
+  </div>
+
+  <!-- Impact images -->
+  <div class="w-layout-blockcontainer container-5 w-container">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564232e80f3c207d7031fdd_The%20Impact.jpg 2880w" alt=""/>
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656427ac2f3bb75b0b3a4155_how%20DID%20WE%20ACHIEVED%20THAT_.jpg 2880w" alt=""/>
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6564294485583d4c15aa8e39_Phase%201%20-%20Immerse%20%26%20Inspire.jpg 2880w" alt=""/>
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642915c9018bf978a16659_Phase%202%20-%20Design%20%26%20Prototype.jpg 2880w" alt=""/>
+  </div>
+
+  <!-- What makes a great prompt -->
+  <div class="w-layout-blockcontainer what-makes-a-g-prompt w-container">
+    <img class="image-4" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!.jpg" alt="" sizes="100vw" loading="lazy" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631aa639802fe6b6b41ade_You%20Can%20Also%20Build%20Your%20Own!.jpg 2880w"/>
+    <img class="image-5" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_.png" alt="" sizes="(max-width: 4320px) 100vw, 4320px" loading="lazy" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-500.png 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-800.png 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-1080.png 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-1600.png 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-2000.png 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-2600.png 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_-p-3200.png 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65631a0f235851bfca05c078_What%20makes%20a%20Great%20prompt_.png 4320w"/>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="w-layout-blockcontainer container-5 w-container">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration.jpg" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642e8b16d0ec6bd3eb6ed4_Phase%203%20-%20Implement%20%26%20Iteration.jpg 2880w" alt=""/>
+  </div>
+
+  <!-- Section 3: Timeline Slider + Words for Appreciation -->
+  <section class="section-3">
+    <div class="w-layout-blockcontainer container-6 w-container">
+      <div class="slider-mbc-wrap" id="mbcSlider">
+        <div class="slider-mbc-mask" id="mbcMask">
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March.jpg 2296w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efcd235851bfca860166_March.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April.jpg 2296w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563efab39802fe6b6324ea3_April.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May.jpg 2296w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f149dcbd1d3b7f2632ae_May.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun.jpg 2296w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f22a9cd7f6b8818c6426_Jun.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July.jpg 2296w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6563f23d45db91a91bfd4fc3_July.jpg" loading="lazy" class="image-6"/>
+          </div>
+        </div>
+        <div class="slider-mbc-arrows">
+          <button onclick="mbcSlide(-1)" aria-label="Previous">&#8592;</button>
+          <div class="slider-mbc-dots" id="mbcDots"></div>
+          <button onclick="mbcSlide(1)" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-14 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION.jpg" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65642ed84e8bc25b76238550_WORDS%20FOR%20APPRECIATION.jpg 2880w" alt=""/>
+    </div>
+  </section>
+
+  <aside class="scroll-up pointer-events-none">
+    <div class="hero-image scroll-up-container">
+      <a aria-label="scroll to header" role="button" href="#Header" class="scroll-up-button pointer-events-auto w-inline-block">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb01_Arrow%20Top.svg" loading="lazy" width="24" height="24" alt="" class="image"/>
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer section">
+  <div class="hero-image">
+    <div class="hero-image-wrapper wrapper-footer wrapper-black">
+      <h2 class="footer-title">Got a project? Let's talk!</h2>
+      <nav class="footer-nav">
+        <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+        </a>
+        <ul role="list" class="socials footer-socials w-list-unstyled">
+          <li class="social-item footer-social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Linkedin</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Behance</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Instagram</div><div class="link-border color-white"></div></div></a></li>
+        </ul>
+        <a href="mailto:serenasunxy@gmail.com" class="footer-accent-link link w-inline-block">
+          <div class="link-wrap"><div class="link-text display">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </div>
+</div>
+
+<script>
+// Mobile nav
+function toggleMenu() {
+  var menu = document.getElementById('navMenu');
+  var btn  = document.getElementById('menuBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+document.querySelectorAll('#navMenu a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+  });
+});
+
+// Scroll reveal
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.hats-worn, .hatsdescription').forEach(function(el) {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(20px)';
+  el.style.transition = 'opacity .55s ease, transform .55s ease';
+  revealObs.observe(el);
+});
+
+var imgObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+      imgObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.container-5 img, .container-w-video img, .what-makes-a-g-prompt img, .container-14 img, .mbs-video').forEach(function(el) {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(30px)';
+  el.style.transition = 'opacity .7s ease, transform .7s ease';
+  imgObs.observe(el);
+});
+
+// Hero entrance
+(function() {
+  var hero = document.querySelector('.project-hero img');
+  if (!hero) return;
+  hero.style.opacity = '0';
+  hero.style.transform = 'scale(1.02)';
+  hero.style.transition = 'opacity .9s ease .1s, transform .9s ease .1s';
+  requestAnimationFrame(function() {
+    hero.style.opacity = '1';
+    hero.style.transform = 'scale(1)';
+  });
+})();
+
+// MBC Slider
+(function() {
+  var mask  = document.getElementById('mbcMask');
+  var slides = mask ? mask.querySelectorAll('.w-slide') : [];
+  var total  = slides.length;
+  var cur    = 0;
+  var dotsEl = document.getElementById('mbcDots');
+
+  if (!total) return;
+
+  // Build dots
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('span');
+    if (i === 0) d.className = 'active';
+    (function(idx) { d.addEventListener('click', function() { goTo(idx); }); })(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    cur = (n + total) % total;
+    mask.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    dotsEl.querySelectorAll('span').forEach(function(d, i) {
+      d.className = i === cur ? 'active' : '';
+    });
+  }
+
+  window.mbcSlide = function(dir) { goTo(cur + dir); };
+})();
+</script>
+</body>
+</html>

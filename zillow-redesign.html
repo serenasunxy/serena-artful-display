@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Zillow Web Redesign | Serena Sun</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/css/serenasun-site.webflow.shared.99e673df0.css" rel="stylesheet" type="text/css"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb10_favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<style>
+html { scroll-behavior: smooth; }
+
+.link:hover .link-border.color-white  { background-color: rgba(255,255,255,1) !important; transform: none !important; }
+.link:hover .link-border.color-green  { background-color: var(--green) !important; transform: none !important; }
+.link:hover .link-border.link-border-visible { background-color: var(--black) !important; }
+
+.brand { position: relative; display: block; }
+.brand:hover .brand-icon       { opacity: 0; }
+.brand:hover .brand-icon-hover { opacity: 1; }
+
+.nav-social-wrap  { display: none !important; }
+.nav-contacts     { display: none !important; }
+
+@media (max-width: 991px) {
+  .nav-menu    { display: none; }
+  .menu-button { display: flex !important; }
+  .nav-menu.open {
+    display: flex; flex-direction: column; position: fixed; inset: 0;
+    background: var(--black); z-index: 200; padding: 5rem 2.5rem;
+    justify-content: center; gap: 2.5rem;
+  }
+  .nav-menu.open .nav-menu-links   { flex-direction: column; gap: 2rem; }
+  .nav-menu.open .nav-social-wrap  { display: flex !important; }
+  .nav-menu.open .nav-contacts     { display: block !important; }
+  .nav-menu-numbers { display: none; }
+  .burger-line { background-color: var(--white); width: 28px; height: 2px; display: block; margin: 5px 0; transition: .3s; }
+  .burger-lines-wrapper { cursor: pointer; padding: .5rem; }
+  .menu-button.open .burger-line-top    { transform: rotate(45deg) translate(5px,5px); }
+  .menu-button.open .burger-line-middle { opacity: 0; }
+  .menu-button.open .burger-line-bottom { transform: rotate(-45deg) translate(5px,-5px); }
+}
+@media (min-width: 992px) {
+  .menu-button { display: none !important; }
+}
+
+/* Full-width images */
+.project-hero img,
+.container-5 img { width: 100%; display: block; height: auto; }
+
+/* project description spacing */
+.project-description.hero-container-copy {
+  max-width: 120rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* what-i-did section */
+.what-i-did { display: flex; flex-wrap: wrap; gap: 2rem; padding: 3rem 2.5rem; max-width: 120rem; margin: 0 auto; }
+.whatidid-wrapper, .whatidid-wrapper-up { flex: 1 1 200px; }
+.whatidid-tittle { font-size: 1.2rem; font-weight: 600; margin-bottom: .5rem; }
+.whatidid-description { font-size: .9rem; line-height: 1.6; opacity: .8; }
+
+/* Slider */
+.slider-zillow-wrap { position: relative; overflow: hidden; }
+.slider-zillow-mask { display: flex; transition: transform .5s ease; }
+.slider-zillow-mask .w-slide { min-width: 100%; flex-shrink: 0; }
+.slider-zillow-mask .w-slide img { width: 100%; display: block; height: auto; }
+.slider-zillow-arrows { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1rem; }
+.slider-zillow-arrows button { background: none; border: 1px solid rgba(255,255,255,0.3); color: var(--white); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+.slider-zillow-dots { display: flex; justify-content: center; gap: 8px; padding-bottom: 1rem; }
+.slider-zillow-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: background .3s; }
+.slider-zillow-dots span.active { background: var(--white); }
+
+/* Video containers */
+.before,
+.zillow-before-after,
+.home-screen,
+.video-left,
+.home-sell {
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+.before video,
+.zillow-before-after video,
+.home-screen video,
+.video-left video,
+.home-sell video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  position: relative;
+}
+
+/* container-w-video-copy: image + video stacked */
+.container-w-video-copy img { width: 100%; display: block; height: auto; }
+
+/* text-and-video layouts */
+.text-and-video,
+.solution-text-and-video,
+.text-and-video-left,
+.text-and-video-right,
+.text-and-video-left-copy { display: block; }
+
+.text-and-video img,
+.solution-text-and-video img { width: 100%; display: block; height: auto; }
+
+.div-block, .div-block-right { padding: 2rem 2.5rem; }
+.text-block-ttitle { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+.text-block-left { font-size: 0.95rem; line-height: 1.7; opacity: 0.8; }
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  /* Meta grid */
+  .section-2 .container-4 {
+    flex-direction: column !important;
+    gap: 1.5rem;
+    padding: 2.5rem 1.2rem !important;
+  }
+  .hats-worn-wrapper { width: 100% !important; }
+  .hats-worn { font-size: 0.95rem !important; }
+  .hatsdescription { font-size: 0.85rem !important; }
+
+  /* what-i-did cards */
+  .what-i-did { flex-direction: column; padding: 2rem 1.2rem; gap: 1.2rem; }
+  .whatidid-wrapper, .whatidid-wrapper-up { flex: none; width: 100%; }
+
+  /* Title */
+  .prohect-description-wrapper h1 { font-size: 1.6rem !important; line-height: 1.3; }
+
+  /* Text + video layouts: stack vertically */
+  .text-and-video,
+  .solution-text-and-video,
+  .text-and-video-left,
+  .text-and-video-right,
+  .text-and-video-left-copy {
+    display: flex !important;
+    flex-direction: column;
+  }
+  .div-block, .div-block-right { padding: 1.5rem 1.2rem; }
+  .text-block-ttitle { font-size: 1.15rem; }
+
+  /* Slider */
+  .slider-zillow-arrows button { width: 34px; height: 34px; font-size: 1rem; }
+
+  /* Containers */
+  .container-5 { padding: 0 !important; }
+}
+
+@media (max-width: 479px) {
+  .prohect-description-wrapper h1 { font-size: 1.3rem !important; }
+  .text-block-ttitle { font-size: 1rem; }
+}
+</style>
+</head>
+<body class="body-2">
+
+<div class="body-noise"></div>
+
+<header id="Header" class="header">
+  <div class="navbar w-nav">
+    <div class="hero-image nav-container">
+      <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="navMenu">
+        <div class="nav-menu-numbers">
+          <p class="display-large nav-numbers">&nbsp;(UXUI/ Product)&nbsp;</p>
+        </div>
+        <div class="nav-menu-links">
+          <a href="index.html" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Recent Projects</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Services" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">What I do</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="index.html#Experience" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Experience</div><div class="link-border color-white"></div></div>
+          </a>
+          <a href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6983d65be827880f14887dbc_2026Serena_Resume_pd.pdf" target="_blank" class="nav-link link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">Resume</div><div class="link-border color-white"></div></div>
+          </a>
+        </div>
+        <div class="nav-social-wrap">
+          <ul role="list" class="socials nav-socials">
+            <li class="social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Linkedin</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Behance</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Instagram</div><div class="link-border color-green"></div></div></a></li>
+          </ul>
+        </div>
+        <div class="nav-contacts">
+          <a href="mailto:serenasunxy@gmail.com" class="link contact-link w-inline-block">
+            <div class="link-wrap"><div class="link-text text-large">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+          </a>
+        </div>
+      </nav>
+      <div class="menu-button w-nav-button" id="menuBtn" onclick="toggleMenu()" style="display:none;">
+        <div class="burger-lines-wrapper">
+          <div class="burger-lines">
+            <div class="burger-line burger-line-top"></div>
+            <div class="burger-line burger-line-middle"></div>
+            <div class="burger-line burger-line-bottom"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="project-hero">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO.jpg" loading="lazy" sizes="(max-width: 4320px) 100vw, 4320px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db9064ac494f0006d99c7a_zillow%20HERO.jpg 4320w" alt="" class="image-2"/>
+  </section>
+
+  <div class="project-description hero-container-copy">
+    <div class="prohect-description-wrapper">
+      <h1 class="text-green">Zillow Web Redesign</h1>
+    </div>
+  </div>
+
+  <section class="section-2">
+    <div class="w-layout-blockcontainer container-4 w-container">
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Role</h2>
+        <p class="hatsdescription text">Web Design • UI Design • User Experience</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Team</h2>
+        <p class="hatsdescription text">Solo Project</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Client</h2>
+        <p class="hatsdescription text">Case Study</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Timeline</h2>
+        <p class="hatsdescription text">8 Weeks</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+    </div>
+
+    <!-- The Problem -->
+    <div class="w-layout-blockcontainer container-5 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem.jpg" loading="lazy" sizes="(max-width: 4320px) 100vw, 4320px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6580071962633c1f4fb39dda_The%20Problem.jpg 4320w" alt=""/>
+    </div>
+
+    <!-- What I Did -->
+    <div class="w-layout-blockcontainer what-i-did w-container">
+      <div class="whatidid-wrapper">
+        <h2 class="whatidid-tittle">Research</h2>
+        <p class="whatidid-description text">I conducted 30-minute interviews with a few home buyers between the ages of 25 to 44 who have experience in using Zillow.</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="whatidid-wrapper-up">
+        <h2 class="whatidid-tittle">Rethink</h2>
+        <p class="whatidid-description text">I build empathy with my target users and to stay user-centred while identifying opportunities where I could intervene with my digital solution.</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="whatidid-wrapper">
+        <h2 class="whatidid-tittle">Optimize</h2>
+        <p class="whatidid-description text">The objective for this phase was to engage in a quick and iterative design process to improve the flows and overall functionality.</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="whatidid-wrapper-up">
+        <h2 class="whatidid-tittle">Rethink</h2>
+        <p class="whatidid-description text">I build empathy with my target users and to stay user-centred while identifying opportunities where I could intervene with my digital solution.</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Slider -->
+  <section class="section-slider">
+    <div class="w-layout-blockcontainer container-6 w-container">
+      <div class="slider-zillow-wrap" id="zillowSlider">
+        <div class="slider-zillow-mask" id="zillowMask">
+          <div class="slide-2 w-slide">
+            <img sizes="(max-width: 4200px) 100vw, 4200px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work.jpg 4200w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a56bb52f089cc1e31387_UXD%20methods%20-%20Scope%20of%20Work.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="(max-width: 4200px) 100vw, 4200px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research.jpg 4200w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a55b0e2f09b58aa7bd82_User%20Research.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona.jpg 4200w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a54ac5f42eb050e1e0c5_User%20Persona.jpg" loading="lazy" class="image-6"/>
+          </div>
+          <div class="w-slide">
+            <img sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map.jpg 4200w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3a53ab52f089cc1e2ff29_User%20journey%20map.jpg" loading="lazy" class="image-6"/>
+          </div>
+        </div>
+        <div class="slider-zillow-arrows">
+          <button onclick="zillowSlide(-1)" aria-label="Previous">&#8592;</button>
+          <div class="slider-zillow-dots" id="zillowDots"></div>
+          <button onclick="zillowSlide(1)" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recognized User Goals -->
+    <div class="w-layout-blockcontainer container-5 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals.jpg" loading="lazy" sizes="(max-width: 4320px) 100vw, 4320px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6593a53116cc4da81ee07047_Recognized%20User%20Goals.jpg 4320w" alt="" class="image-9"/>
+    </div>
+  </section>
+
+  <!-- Design Critiques + Before video -->
+  <section>
+    <div class="w-layout-blockcontainer container-w-video-copy w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques.jpg" loading="lazy" sizes="(max-width: 4320px) 100vw, 4320px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a35fdec5f42eb050c1c240_Design%20Critiques.jpg 4320w" alt="" class="image-3"/>
+      <div class="before w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391a8824a9fd570da01b8_before-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391a8824a9fd570da01b8_before-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391a8824a9fd570da01b8_before-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+    </div>
+
+    <!-- Home Screen text + Before/After video -->
+    <div class="w-layout-blockcontainer text-and-video w-container">
+      <div class="div-block">
+        <div class="text-block-ttitle">Home Screen</div>
+        <div class="text-block-left">The home screens of Zillow have undergone a strategic redesign, focusing on elevating information accessibility and enhancing user interface efficiency. In response to user feedback, we have increased the information density, resulting in a more informative and navigable homepage.</div>
+      </div>
+      <div class="zillow-before-after w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391dea1957cdecb39e068_before%20after-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391dea1957cdecb39e068_before%20after-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a391dea1957cdecb39e068_before%20after-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+    </div>
+
+    <!-- New Design Wireframes + Arriving at Solution -->
+    <div class="w-layout-blockcontainer container-5 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes.jpg" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e4273352e86a3ee3e71_New%20Design%20-Wireframes.jpg 4320w" alt="" class="image-8"/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution.jpg" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution-p-3200.jpg 3200w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a36e9d0290bcdc9acff42c_Arriving%20at%20the%20solution.jpg 4320w" alt=""/>
+    </div>
+
+    <!-- Home Screen solution text + home video -->
+    <div class="w-layout-blockcontainer solution-text-and-video w-container">
+      <div class="div-block">
+        <div class="text-block-ttitle">Home Screen</div>
+        <div class="text-block-left">The home screens of Zillow have undergone a strategic redesign, focusing on elevating information accessibility and enhancing user interface efficiency. In response to user feedback, we have increased the information density, resulting in a more informative and navigable homepage.</div>
+      </div>
+      <div class="home-screen w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a39212dc1efbe1908c970d_home-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a39212dc1efbe1908c970d_home-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a39212dc1efbe1908c970d_home-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+    </div>
+
+    <!-- Rent video + Home Detail Page text -->
+    <div class="w-layout-blockcontainer text-and-video-left w-container">
+      <div class="video-left w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3954eb52f089cc1db7bd9_rent-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3954eb52f089cc1db7bd9_rent-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3954eb52f089cc1db7bd9_rent-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+      <div class="div-block-right">
+        <div class="text-block-ttitle">Home Detail Page</div>
+        <div class="text-block-left">Addressing user concerns, we have expanded the layout and refined the image display, significantly enhancing the visual appeal and interactivity. This redesign is aimed at presenting property details in a more compelling and user-centric manner, thereby increasing user engagement time.</div>
+      </div>
+    </div>
+
+    <!-- Home-Sell Interface text + sell video -->
+    <div class="w-layout-blockcontainer text-and-video-right w-container">
+      <div class="div-block">
+        <div class="text-block-ttitle">Home-Sell Interface</div>
+        <div class="text-block-left">The reimagined home-sell interface represents a significant leap in facilitating an user-friendly selling experience. Acknowledging user feedback, I have refined the interface to improve the clarity and accessibility of vital information and streamline the navigation process.</div>
+      </div>
+      <div class="home-sell w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a395b954fed3eb89366be9_sell-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a395b954fed3eb89366be9_sell-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a395b954fed3eb89366be9_sell-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+    </div>
+
+    <!-- Agent video + Agent Page text -->
+    <div class="w-layout-blockcontainer text-and-video-left-copy w-container">
+      <div class="video-left w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline style="background-image:url('https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3961d411a1103273a87ce_agent-poster-00001.jpg')">
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3961d411a1103273a87ce_agent-transcode.mp4" type="video/mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3961d411a1103273a87ce_agent-transcode.webm" type="video/webm"/>
+        </video>
+      </div>
+      <div class="div-block-right">
+        <div class="text-block-ttitle">Agent Page</div>
+        <div class="text-block-left">The redesigned agents section on Zillow is a testament to our dedication to enhancing professional connections within the real estate market. The redesign focuses on improving the visibility and accessibility of agent profiles, directly addressing the needs and preferences of our users.</div>
+      </div>
+    </div>
+
+    <!-- Takeaways -->
+    <div class="w-layout-blockcontainer container-5 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways.jpg" loading="lazy" sizes="100vw" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65a3968aa1957cdecb3c15d2_takaways.jpg 2880w" alt=""/>
+    </div>
+  </section>
+
+  <aside class="scroll-up pointer-events-none">
+    <div class="hero-image scroll-up-container">
+      <a aria-label="scroll to header" role="button" href="#Header" class="scroll-up-button pointer-events-auto w-inline-block">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb01_Arrow%20Top.svg" loading="lazy" width="24" height="24" alt="" class="image"/>
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer section">
+  <div class="hero-image">
+    <div class="hero-image-wrapper wrapper-footer wrapper-black">
+      <h2 class="footer-title">Got a project? Let's talk!</h2>
+      <nav class="footer-nav">
+        <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+        </a>
+        <ul role="list" class="socials footer-socials w-list-unstyled">
+          <li class="social-item footer-social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Linkedin</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Behance</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Instagram</div><div class="link-border color-white"></div></div></a></li>
+        </ul>
+        <a href="mailto:serenasunxy@gmail.com" class="footer-accent-link link w-inline-block">
+          <div class="link-wrap"><div class="link-text display">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div>
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+  </div>
+</div>
+
+<script>
+// Mobile nav
+function toggleMenu() {
+  var menu = document.getElementById('navMenu');
+  var btn  = document.getElementById('menuBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+document.querySelectorAll('#navMenu a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+  });
+});
+
+// Scroll reveal
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.hats-worn, .hatsdescription, .whatidid-wrapper, .whatidid-wrapper-up').forEach(function(el) {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(20px)';
+  el.style.transition = 'opacity .55s ease, transform .55s ease';
+  revealObs.observe(el);
+});
+
+var imgObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.style.opacity   = '1';
+      e.target.style.transform = 'translateY(0)';
+      imgObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.05 });
+document.querySelectorAll('.container-5 img, .container-w-video-copy img, .before, .zillow-before-after, .home-screen, .video-left, .home-sell').forEach(function(el) {
+  el.style.opacity    = '0';
+  el.style.transform  = 'translateY(30px)';
+  el.style.transition = 'opacity .7s ease, transform .7s ease';
+  imgObs.observe(el);
+});
+
+// Hero entrance
+(function() {
+  var hero = document.querySelector('.project-hero img');
+  if (!hero) return;
+  hero.style.opacity = '0';
+  hero.style.transform = 'scale(1.02)';
+  hero.style.transition = 'opacity .9s ease .1s, transform .9s ease .1s';
+  requestAnimationFrame(function() {
+    hero.style.opacity = '1';
+    hero.style.transform = 'scale(1)';
+  });
+})();
+
+// Zillow Slider
+(function() {
+  var mask   = document.getElementById('zillowMask');
+  var slides = mask ? mask.querySelectorAll('.w-slide, .slide-2') : [];
+  var total  = slides.length;
+  var cur    = 0;
+  var dotsEl = document.getElementById('zillowDots');
+
+  if (!total) return;
+
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('span');
+    if (i === 0) d.className = 'active';
+    (function(idx) { d.addEventListener('click', function() { goTo(idx); }); })(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(n) {
+    cur = (n + total) % total;
+    mask.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    dotsEl.querySelectorAll('span').forEach(function(d, i) {
+      d.className = i === cur ? 'active' : '';
+    });
+  }
+
+  window.zillowSlide = function(dir) { goTo(cur + dir); };
+})();
+</script>
+</body>
+</html>

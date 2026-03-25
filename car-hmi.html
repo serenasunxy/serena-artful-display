@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Car HMI — Casper | Serena Sun</title>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/css/serenasun-site.webflow.shared.99e673df0.css" rel="stylesheet" type="text/css"/>
+<link href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb10_favicon.png" rel="shortcut icon" type="image/x-icon"/>
+<style>
+html { scroll-behavior: smooth; }
+.link:hover .link-border.color-white  { background-color: rgba(255,255,255,1) !important; transform: none !important; }
+.link:hover .link-border.color-green  { background-color: var(--green) !important; transform: none !important; }
+.link:hover .link-border.link-border-visible { background-color: var(--black) !important; }
+.brand { position: relative; display: block; }
+.brand:hover .brand-icon       { opacity: 0; }
+.brand:hover .brand-icon-hover { opacity: 1; }
+.nav-social-wrap  { display: none !important; }
+.nav-contacts     { display: none !important; }
+@media (max-width: 991px) {
+  .nav-menu    { display: none; }
+  .menu-button { display: flex !important; }
+  .nav-menu.open { display: flex; flex-direction: column; position: fixed; inset: 0; background: var(--black); z-index: 200; padding: 5rem 2.5rem; justify-content: center; gap: 2.5rem; }
+  .nav-menu.open .nav-menu-links   { flex-direction: column; gap: 2rem; }
+  .nav-menu.open .nav-social-wrap  { display: flex !important; }
+  .nav-menu.open .nav-contacts     { display: block !important; }
+  .nav-menu-numbers { display: none; }
+  .burger-line { background-color: var(--white); width: 28px; height: 2px; display: block; margin: 5px 0; transition: .3s; }
+  .burger-lines-wrapper { cursor: pointer; padding: .5rem; }
+  .menu-button.open .burger-line-top    { transform: rotate(45deg) translate(5px,5px); }
+  .menu-button.open .burger-line-middle { opacity: 0; }
+  .menu-button.open .burger-line-bottom { transform: rotate(-45deg) translate(5px,-5px); }
+}
+@media (min-width: 992px) { .menu-button { display: none !important; } }
+
+.project-hero img { width: 100%; display: block; height: auto; }
+.section-4 img { width: 100%; display: block; height: auto; }
+
+/* Slider */
+.w-slider { position: relative; overflow: hidden; }
+.w-slider-mask { position: relative; }
+.w-slide { display: none; }
+.w-slide.w-active { display: block; }
+.w-slide img { width: 100%; display: block; height: auto; }
+.w-slider-arrow-left, .w-slider-arrow-right { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; cursor: pointer; background: rgba(0,0,0,.3); color: #fff; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; user-select: none; }
+.w-slider-arrow-left { left: 12px; }
+.w-slider-arrow-right { right: 12px; }
+.w-slider-nav { display: flex; justify-content: center; gap: 8px; padding: 12px 0; }
+.w-slider-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(0,0,0,.2); cursor: pointer; display: inline-block; }
+.w-slider-dot.w-active { background: var(--black, #11131a); }
+
+/* Videos */
+.hmi-video { display: block; overflow: hidden; }
+.hmi-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.section-4 .container-4 { max-width: 120rem; margin-left: auto; margin-right: auto; padding: 5% 2.5rem; display: flex; flex-wrap: wrap; }
+.project-description.hero-container-copy { max-width: 120rem; margin-left: auto; margin-right: auto; }
+
+/* ── Responsive ── */
+@media (max-width: 767px) {
+  /* Meta grid */
+  .section-4 .container-4 {
+    flex-direction: column !important;
+    gap: 1.5rem;
+    padding: 2.5rem 1.2rem !important;
+  }
+  .hats-worn-wrapper { width: 100% !important; }
+  .hats-worn { font-size: 0.95rem !important; }
+  .hatsdescription { font-size: 0.85rem !important; }
+
+  /* Title */
+  .prohect-description-wrapper h1 { font-size: 1.6rem !important; line-height: 1.3; }
+
+  /* Slider */
+  .w-slider-arrow-left, .w-slider-arrow-right { width: 32px; height: 32px; }
+}
+
+@media (max-width: 479px) {
+  .prohect-description-wrapper h1 { font-size: 1.3rem !important; }
+}
+</style>
+</head>
+<body class="body-2">
+<div class="body-noise"></div>
+
+<header id="Header" class="header">
+  <div class="navbar w-nav">
+    <div class="hero-image nav-container">
+      <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="navMenu">
+        <div class="nav-menu-numbers"><p class="display-large nav-numbers">&nbsp;(UXUI/ Product)&nbsp;</p></div>
+        <div class="nav-menu-links">
+          <a href="index.html" class="nav-link link w-inline-block"><div class="link-wrap"><div class="link-text text-large">Recent Projects</div><div class="link-border color-white"></div></div></a>
+          <a href="index.html#Services" class="nav-link link w-inline-block"><div class="link-wrap"><div class="link-text text-large">What I do</div><div class="link-border color-white"></div></div></a>
+          <a href="index.html#Experience" class="nav-link link w-inline-block"><div class="link-wrap"><div class="link-text text-large">Experience</div><div class="link-border color-white"></div></div></a>
+          <a href="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6983d65be827880f14887dbc_2026Serena_Resume_pd.pdf" target="_blank" class="nav-link link w-inline-block"><div class="link-wrap"><div class="link-text text-large">Resume</div><div class="link-border color-white"></div></div></a>
+        </div>
+        <div class="nav-social-wrap">
+          <ul role="list" class="socials nav-socials">
+            <li class="social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Linkedin</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Behance</div><div class="link-border color-green"></div></div></a></li>
+            <li class="social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link social-link w-inline-block"><div class="link-wrap"><div class="link-text social-link">Instagram</div><div class="link-border color-green"></div></div></a></li>
+          </ul>
+        </div>
+        <div class="nav-contacts">
+          <a href="mailto:serenasunxy@gmail.com" class="link contact-link w-inline-block"><div class="link-wrap"><div class="link-text text-large">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div></a>
+        </div>
+      </nav>
+      <div class="menu-button w-nav-button" id="menuBtn" onclick="toggleMenu()" style="display:none;">
+        <div class="burger-lines-wrapper"><div class="burger-lines"><div class="burger-line burger-line-top"></div><div class="burger-line burger-line-middle"></div><div class="burger-line burger-line-bottom"></div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <section class="project-hero">
+    <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/65db8fbb854c3a792682281c_Casper%20HERO.jpg 2880w" alt="" class="image-2"/>
+  </section>
+
+  <div class="project-description hero-container-copy">
+    <div class="prohect-description-wrapper">
+      <h1 class="text-green">Casper-Autonomous Vehicle Driving Assistant</h1>
+    </div>
+  </div>
+
+  <section class="section-4">
+    <div class="w-layout-blockcontainer container-4 w-container">
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Role</h2>
+        <p class="hatsdescription text">Car HMI • User Experience • User Research • Prototyping</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Team</h2>
+        <p class="hatsdescription text">Serena Sun/ Yagmur Alptekin/<br/>Gokul Beeda/ Rishikesh Nighot</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Client</h2>
+        <p class="hatsdescription text">Educational Project</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+      <div class="hats-worn-wrapper">
+        <h2 class="hats-worn">Timeline</h2>
+        <p class="hatsdescription text">3 Weeks</p>
+        <a href="#" class="hero-link link text w-inline-block"><div class="link-wrap"><div class="link-border link-border-visible color-black"></div></div></a>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-9 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce11af5b2009c3695e3_Ghost%20in%20your%20car.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce139510946a6afdd2d_Level%204.jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer container-6 w-container">
+      <div class="slider w-slider">
+        <div class="w-slider-mask">
+          <div class="w-slide w-active"><img sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo.jpg 2880w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b88440c9848c534add1_Field%20Research-%20waymo.jpg" loading="lazy" class="image-6"/></div>
+          <div class="w-slide"><img sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise.jpg 2880w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b897a0396036472d9a2_Field%20Research-%20cruise.jpg" loading="lazy" class="image-6"/></div>
+          <div class="w-slide"><img sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla.jpg 2880w" alt="" src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656c3b87dabb71952a9646ae_Field%20Research-%20tesla.jpg" loading="lazy" class="image-6"/></div>
+        </div>
+        <div class="w-slider-arrow-left">&#8592;</div>
+        <div class="w-slider-arrow-right">&#8594;</div>
+        <div class="slide-nav-copy w-slider-nav w-round w-num"></div>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-10 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce0aec6831cb6609742_Current%20Barriers%20%26%20Opportunities.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/667e6ce1b6e9183bccd9f26a_Interview.jpg 2880w" alt=""/>
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/668c43337697bdcac4cae8ce_HMW.jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer video w-container">
+      <div class="hmi-video w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed0cc8ccb2855efaf24bb_car%20video%201-transcode.mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed0cc8ccb2855efaf24bb_car%20video%201-transcode.webm"/>
+        </video>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-11 _11 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive).jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive)-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7622055ae6af7dc82_Design%20Scenarios%20-%20MD%20(Manual%20Drive)%20to%20AD%20(Auto%20Drive).jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer video-1 w-container">
+      <div class="hmi-video w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed1408ccb2855efaf59ec_car%20video%202-transcode.mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed1408ccb2855efaf59ec_car%20video%202-transcode.webm"/>
+        </video>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-12 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive).jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive)-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7abc44d2d95313c14_AD%20(Auto%20Drive).jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer video-2 w-container">
+      <div class="hmi-video w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed171fd79dd345b246708_car%20video%203-transcode.mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed171fd79dd345b246708_car%20video%203-transcode.webm"/>
+        </video>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-5-copy w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb7af9ea42e34e9585b_Design%20Scenarios%20-%20AD%20to%20MD.jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer video-3 w-container">
+      <div class="hmi-video w-background-video w-background-video-atom">
+        <video autoplay loop muted playsinline>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed1a927ad41897232de00_car%20video%204-transcode.mp4"/>
+          <source src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/656ed1a927ad41897232de00_car%20video%204-transcode.webm"/>
+        </video>
+      </div>
+    </div>
+
+    <div class="w-layout-blockcontainer container-15 w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb70dca7d824262d5ed_Design%20Scenarios%20-%20take%20over.jpg 2880w" alt=""/>
+    </div>
+
+    <div class="w-layout-blockcontainer container-5-copy w-container">
+      <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment.jpg" loading="lazy" sizes="(max-width: 2880px) 100vw, 2880px" srcset="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-500.jpg 500w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-800.jpg 800w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-1080.jpg 1080w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-1600.jpg 1600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-2000.jpg 2000w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment-p-2600.jpg 2600w, https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/66824bb751433436eadf0ed1_Entertainment.jpg 2880w" alt=""/>
+    </div>
+
+  </section>
+
+  <aside class="scroll-up pointer-events-none">
+    <div class="hero-image scroll-up-container">
+      <a aria-label="scroll to header" role="button" href="#Header" class="scroll-up-button pointer-events-auto w-inline-block">
+        <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeb01_Arrow%20Top.svg" loading="lazy" width="24" height="24" alt="" class="image"/>
+      </a>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="footer section">
+  <div class="hero-image">
+    <div class="hero-image-wrapper wrapper-footer wrapper-black">
+      <h2 class="footer-title">Got a project? Let's talk!</h2>
+      <nav class="footer-nav">
+        <a href="index.html" class="brand w-nav-brand" style="position:relative;">
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae4_Logo-white.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon"/>
+          <img src="https://cdn.prod.website-files.com/6560527b49e15a16308aea4b/6560527c49e15a16308aeae5_Logo-green.svg" loading="lazy" width="71" height="71" alt="Logo" class="brand-icon brand-icon-hover"/>
+        </a>
+        <ul role="list" class="socials footer-socials w-list-unstyled">
+          <li class="social-item footer-social-item"><a href="https://www.linkedin.com/in/xinyi-sun0/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Linkedin</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.behance.net/xinyisun8" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Behance</div><div class="link-border color-white"></div></div></a></li>
+          <li class="social-item footer-social-item"><a href="https://www.instagram.com/serena_rising/" target="_blank" class="link footer-link w-inline-block"><div class="link-wrap"><div class="link-text link-text-small text-color-white">Instagram</div><div class="link-border color-white"></div></div></a></li>
+        </ul>
+        <a href="mailto:serenasunxy@gmail.com" class="footer-accent-link link w-inline-block"><div class="link-wrap"><div class="link-text display">serenasunxy@gmail.com</div><div class="link-border color-green"></div></div></a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+function toggleMenu() {
+  var menu = document.getElementById('navMenu');
+  var btn  = document.getElementById('menuBtn');
+  menu.classList.toggle('open');
+  btn.classList.toggle('open');
+}
+document.querySelectorAll('#navMenu a').forEach(function(a) {
+  a.addEventListener('click', function() {
+    document.getElementById('navMenu').classList.remove('open');
+    document.getElementById('menuBtn').classList.remove('open');
+  });
+});
+// Slider
+document.querySelectorAll('.w-slider').forEach(function(slider) {
+  var slides = slider.querySelectorAll('.w-slide');
+  var leftBtn = slider.querySelector('.w-slider-arrow-left');
+  var rightBtn = slider.querySelector('.w-slider-arrow-right');
+  var nav = slider.querySelector('.w-slider-nav');
+  if (!slides.length) return;
+  var current = 0;
+  slides.forEach(function(s,i){ s.style.display = i===0?'block':'none'; });
+  if (nav) {
+    nav.innerHTML = '';
+    slides.forEach(function(_,i) {
+      var dot = document.createElement('span');
+      dot.className = 'w-slider-dot' + (i===0?' w-active':'');
+      dot.addEventListener('click', function(){ goTo(i); });
+      nav.appendChild(dot);
+    });
+  }
+  function goTo(n) {
+    slides[current].style.display = 'none';
+    if(nav) nav.children[current].classList.remove('w-active');
+    current = (n + slides.length) % slides.length;
+    slides[current].style.display = 'block';
+    if(nav) nav.children[current].classList.add('w-active');
+  }
+  if(leftBtn) leftBtn.addEventListener('click', function(){ goTo(current-1); });
+  if(rightBtn) rightBtn.addEventListener('click', function(){ goTo(current+1); });
+});
+var revealObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; revealObs.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.hats-worn, .hatsdescription').forEach(function(el) {
+  el.style.opacity='0'; el.style.transform='translateY(20px)'; el.style.transition='opacity .55s ease, transform .55s ease';
+  revealObs.observe(el);
+});
+var imgObs = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) { if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; imgObs.unobserve(e.target); } });
+}, { threshold: 0.05 });
+document.querySelectorAll('.section-4 img, .section-4 .hmi-video, .w-slider').forEach(function(el) {
+  el.style.opacity='0'; el.style.transform='translateY(30px)'; el.style.transition='opacity .7s ease, transform .7s ease';
+  imgObs.observe(el);
+});
+(function() {
+  var hero = document.querySelector('.project-hero img');
+  if (!hero) return;
+  hero.style.opacity='0'; hero.style.transform='scale(1.02)'; hero.style.transition='opacity .9s ease .1s, transform .9s ease .1s';
+  requestAnimationFrame(function() { hero.style.opacity='1'; hero.style.transform='scale(1)'; });
+})();
+</script>
+</body>
+</html>
